@@ -76,7 +76,7 @@ Class: CIT 140
             },
             // DT: added below method to only show tickets >=25mph
             filterTickets() {
-                this.over25Tickets = this.results.filter((ticket) => {
+                this.over25Tickets = this.tickets.filter((ticket) => {
                     const mphOver = ticket.actual_speed - ticket.posted_speed
                     return mphOver >= 25;
                 })
