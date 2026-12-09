@@ -1,3 +1,13 @@
+<!--
+File was initially provided by professor,
+sections created/edited by student (me) will
+be clearly marked with "DT"
+
+Student Name: Darius Tucker
+Date: 08DEC2026
+Class: CIT 140
+-->
+
 <!DOCTYPE html>
 <html><head><title>speeding tickets</title>
 <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css">
@@ -18,7 +28,7 @@
     <div>
        <ul class="nav navbar-nav">
            <li class="active"><a href="index.html">All Tickets</a></li>
-           <li><a href="25over.html">25mph or move over</a></li>
+           <li><a href="25over.html">25mph or more over</a></li> <!--DT: original misspelled "more"-->
        </ul>
     </div>
 
@@ -40,7 +50,7 @@
                   <td>{{ticket.tid}}</td>
                   <td>{{ticket.stop_time}}</td>
                   <td>{{ticket.posted_speed}}</td>
-                  <td>{{ticket.actual_speed - ticket.posted_speed}}</td> 
+                  <td>{{ticket.actual_speed - ticket.posted_speed}}</td>
                   <td>{{ticket.violator_sex}}</td>
               </tr>
          </table>
