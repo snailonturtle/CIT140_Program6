@@ -1,5 +1,5 @@
 <!--
-Nav elements built off of index.html, which
+Nav & ticketApp built off of index.html, which
 was authored by the professor.
 
 Author: Darius Tucker
@@ -28,12 +28,65 @@ Class: CIT 140
     <div>
        <ul class="nav navbar-nav">
            <li><a href="index.html">All Tickets</a></li> <!--DT: moved active to 25over on next line-->
-           <li class="active"><a href="25over.html">25mph or move over</a></li>
+           <li class="active"><a href="25over.html">25mph or more over</a></li> <!--DT: original misspelled "more"-->
        </ul>
     </div>
 
 </nav> 
 
-<h1>Placeholder Content to test functionality</h1>
+<div id="ticketApp">
+    
+    <h2>Tickets 25mph & Over, July 4, 2014, Minneapolis/St. Paul</h2>
+
+        <table class="table table-bordered table-striped">
+        <tr>
+            <th>Ticket ID</th>
+            <th>Time</th>
+            <th>Posted Speed</th>
+            <th>MPH Over</th>
+            <th>Violator Sex</th>
+        </tr>
+        <tr v-for = "ticket in tickets">
+            <td>{{ticket.tid}}</td>
+            <td>{{ticket.stop_time}}</td>
+            <td>{{ticket.posted_speed}}</td>
+            <td>{{ticket.actual_speed - ticket.posted_speed}}</td>
+            <td>{{ticket.violator_sex}}</td>
+        </tr>
+    </table>
+</div>
+</div>
+
+<script>
+    let app = Vue.createApp({
+        data() {     // returns an object of data
+            return {
+                tickets: [],           // array to hold student data
+            }
+        },
+        created() {      // section executes as page loads
+            this.getData()  // load json data as page loads
+        },
+        methods: {    // ajax request
+            async getData() {
+                const response = await fetch('tickets1.json')
+                this.tickets = await response.json()
+                this.filterTickets()     
+            },
+            // DT: added below method to only show tickets >=25mph
+            filterTickets() {
+                this.over25Tickets = this.results.filter((ticket) => {
+                    const mphOver = ticket.actual_speed - ticket.posted_speed
+                    return mphOver >= 25
+                })
+            }
+        }
+        })
+
+    app.mount('#ticketApp')   //in which div to mount the vue app
+        
+
+</script>
+
 
 </body></html>
